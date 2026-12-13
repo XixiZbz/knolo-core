@@ -1,0 +1,174 @@
+{
+  "pin": {
+    "sha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+    "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c"
+  },
+  "evidence": {
+    "rule": {
+      "query": "contrast threshold",
+      "objectId": "sha256-04d328a389935f542f3cb62efd08732a41f4ed24aaf4e4f7a8812f3552cea903",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_9ff85094a1864a7baa73c770",
+        "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+        "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-54825adceb6214ca6ab4967fd64489304d9d7d597e37049d3295986a2027ae64",
+        "pack": {
+          "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+          "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c"
+        }
+      }
+    },
+    "ink": {
+      "query": "timetable pigment",
+      "objectId": "sha256-aa84e85982450e8b667ccbdeb4e9eb19626730f1e43e22f0791d6bcf69f504d0",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_4e5370dfc00049648242c472",
+        "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+        "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-749fabf04e0226a4d2f9d45f49751a43278b97e4243ffa350571272c9ff0712e",
+        "pack": {
+          "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+          "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c"
+        }
+      }
+    },
+    "default": {
+      "query": "unselected departure",
+      "objectId": "sha256-a70e17470d0a8601e73c1fe33f885ecfbf377126dcaa4f4d35e6d47b586d94b0",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_9387374b3adf44ed9ab70fa5",
+        "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+        "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-c54bfba5f16acaeb13310c3a0cb088bc3c74d9a4d062064334184de4a26a96ea",
+        "pack": {
+          "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+          "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c"
+        }
+      }
+    },
+    "selected": {
+      "query": "highlighted departure",
+      "objectId": "sha256-d60c282d9a7b0ae52646b0de1c9433239114a5b7e018ddd7e4dca02e03f824ab",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_81083b9ec9e24bd7aeed70c8",
+        "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+        "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-dbe00aa96f8417fe75c0cbd60a9e741819b785fd88392092750e688124ba5619",
+        "pack": {
+          "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+          "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c"
+        }
+      }
+    },
+    "edge": {
+      "query": "platform advisory",
+      "objectId": "sha256-0933c1b617185ca40558585e7d5de307bc449d7226b74201d949749625895d62",
+      "verify": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_19b996f1c80d4f3caa0cb54f",
+        "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+        "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c",
+        "principal": "box:reader",
+        "redactedCaller": true,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      },
+      "cite": {
+        "version": "knolo-verified-answer-v1",
+        "bundleSha256": "sha256-ae9c551ae5fc5d31050338fcdc944798aac7ce218a75c148509bf54d2732c666",
+        "pack": {
+          "byteSha256": "d52dbeed81adc0a21b5c5d7b7b5ebf7b8ac7a7d9110eee067610c9106cdb480c",
+          "stateRoot": "sha256-931a56ca5f87d3d4ddec988d94165d96091c835552aacd560e633341fcccdb1c"
+        }
+      }
+    }
+  },
+  "answers": [
+    {
+      "state": "default",
+      "label": "08:42 to Haven",
+      "rgba": "#1b2d48aa",
+      "surface": "#ffffff",
+      "minimum": 4.5,
+      "required": [
+        "rule",
+        "ink",
+        "default"
+      ],
+      "effective": "#677385",
+      "ratio": 4.808025321546408,
+      "meetsTarget": true
+    },
+    {
+      "state": "selected",
+      "label": "08:42 to Haven",
+      "rgba": "#1b2d48aa",
+      "surface": "#d2dee4",
+      "minimum": 4.5,
+      "required": [
+        "rule",
+        "ink",
+        "selected"
+      ],
+      "effective": "#58687c",
+      "ratio": 4.153187731091991,
+      "meetsTarget": false
+    },
+    {
+      "state": "edge",
+      "label": "Platform change",
+      "rgba": "#317abfff",
+      "surface": "#ffffff",
+      "minimum": 4.5,
+      "required": [
+        "rule",
+        "edge"
+      ],
+      "effective": "#317abf",
+      "ratio": 4.4999441199226995,
+      "meetsTarget": false
+    }
+  ]
+}

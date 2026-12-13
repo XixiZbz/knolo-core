@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Paint Check · Departure board</title>
+  <style>
+    :root { --text:#192e37; --muted:#52646a; --blue:#2457b5; --ok:#186249; --bad:#973d21; --paper:#fbfaf6; --line:#cbd1cc; --mono:ui-monospace,Consolas,monospace }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--text); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; background:#f1f0ea }
+    main { width:min(996px,92%); margin:auto; padding:32px 0 }
+    header,.spread,nav,.input-row,.ticket,.proof,.wordmark { display:flex; align-items:center }
+    header,.spread { justify-content:space-between; gap:12px }
+    header { border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:26px }
+    .wordmark { font-weight:730; letter-spacing:-.6px; font-size:21px; gap:10px }
+    .stamp { font:600 11px/1.4 var(--mono); letter-spacing:1.5px; text-transform:uppercase }
+    .muted,small { color:var(--muted) }
+    h1,p { margin:0 }
+    h1 { font:500 clamp(35px,5.1vw,63px)/1.06 Georgia,serif; letter-spacing:-.045em; margin-bottom:9px }
+    .lead { color:var(--muted); font-size:17px; margin-bottom:26px }
+    button,input,summary { cursor:pointer; font:inherit }
+    button { background:transparent; color:inherit; font-weight:600; border:0; padding:0 }
+    button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid #9643af; outline-offset:4px }
+    nav { gap:22px; flex-wrap:wrap; font-size:15px; margin-left:6px }
+    nav button { border-bottom:3px solid transparent; padding:5px 0 9px; color:var(--muted) }
+    nav button[aria-pressed="true"] { border-color:var(--blue); color:var(--blue) }
+    button:hover,a:hover { text-decoration:underline; text-underline-offset:4px }
+    .grid { background:var(--paper); display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); border:1px solid var(--line); border-radius:14px; overflow:hidden }
+    .adjust,.result { padding:26px 30px 24px; min-width:0 }
+    .adjust { border-right:1px dashed #bdc5c1 }
+    .state { font:600 12px/1.5 var(--mono); text-align:right }
+    .board { border:1px solid #bcc4ca; background:white; margin:16px 0 20px; border-radius:8px; overflow:hidden }
+    .rail { padding:13px 18px; color:white; background:#1c3340 }
+    .ticket { gap:16px; padding:21px 18px; line-height:24px; color:#1b2d48; font-size:14px; font-weight:600 }
+    #sample { flex:1; font:400 16px/24px Arial,sans-serif }
+    .badge { display:inline-block; width:28px; height:24px; border:1px solid #6f7e89; border-radius:5px; text-align:center; font:600 13px/22px var(--mono) }
+    .tokens { display:flex; gap:7px; justify-content:space-between; font:13px/1.5 var(--mono); margin-bottom:23px }
+    .tokens .token-label { display:block; font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:var(--muted); margin-bottom:4px }
+    .swatch { display:inline-block; vertical-align:-2px; width:13px; height:13px; border-radius:3px; outline:1px solid #172d3c55; margin-right:6px }
+    .input-row { gap:20px; font-size:14px; flex-wrap:wrap; row-gap:8px }
+    .input-row button,a { color:var(--blue) }
+    .input-row #reset { margin-left:auto }
+    input { width:100%; accent-color:var(--blue); margin:13px 0 14px; min-height:21px }
+    output,code { font:14px/1.5 var(--mono) }
+    .result { display:flex; flex-direction:column }
+    .big { font-weight:570; font-size:clamp(52px,6.8vw,82px); line-height:1.09; font-variant-numeric:tabular-nums; letter-spacing:-.06em; margin-top:14px }
+    .big span { font-weight:400; color:var(--muted); font-size:.48em; letter-spacing:-.02em }
+    .decision { font-size:14px; font-weight:650; background:#f7e4dc; color:var(--bad); padding:4px 11px; border-radius:4px }
+    .decision[data-ok=true] { background:#d5ecdf; color:var(--ok) }
+    .number { font:14px/1.6 var(--mono); color:var(--muted); overflow-wrap:anywhere; margin-top:5px }
+    #reason { padding:17px 0; line-height:1.48 }
+    #smallprint { margin-top:auto; font-size:13px; padding-top:14px; border-top:1px solid var(--line) }
+    details { margin:16px 0 12px; border-bottom:1px solid var(--line); padding-bottom:12px }
+    summary { padding:4px 0; font-weight:600 }
+    .proof { flex-wrap:wrap; gap:8px 18px; padding:12px 0 }
+    .proof a { font:14px/1.5 var(--mono); text-underline-offset:3px }
+    .hash { overflow-wrap:anywhere; font:13px/1.5 var(--mono); margin:7px 0 }
+    .note { margin:10px 0; font-size:14px }
+    footer { font-size:13px }
+    ::selection { background:#ffdf89; color:#18252b }
+    @media(max-width:780px){
+      main { padding:18px 0; width:min(92%,520px) }
+      .grid { grid-template-columns:1fr }
+      .adjust { border-right:0; border-bottom:1px dashed #bdc5c1 }
+      .adjust,.result { padding:20px }
+      header { margin-bottom:20px }
+      .stamp { font-size:10px; letter-spacing:1px }
+      .lead { font-size:15px; margin-bottom:18px }
+      .big { font-size:55px }
+      .tokens { margin-bottom:14px }
+      .rail { padding:10px 12px }
+      .ticket { padding:15px 12px; gap:10px }
+      .board { margin:11px 0 13px }
+      .input-row,nav { gap:15px; font-size:14px }
+    }
+    @media(max-width:420px){
+      .tokens { font-size:11px }
+      .swatch { display:block; margin:0 0 6px }
+      .adjust,.result { padding:16px }
+      nav { gap:12px; margin-left:0 }
+      .state { font-size:11px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="wordmark">
+        <svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
+          <rect x="1" y="1" width="19" height="19" rx="5" fill="#2457b5"/>
+          <rect x="10" y="10" width="19" height="19" rx="5" fill="#e69d40"/>
+          <path d="M10 15q0-5 5-5h5v5q0 5-5 5h-5z" fill="#192e37"/>
+        </svg>
+        Paint Check
+      </div>
+      <span class="stamp muted">Knolo / V5</span>
+    </header>
+    <h1>One ink, two outcomes.</h1>
+    <p class="lead">The same departure changes contrast when you select its row. Test the text against each surface.</p>
+    <noscript>Enable JavaScript for the interactive comparison. The verification report also lists each result.</noscript>
+    <nav aria-label="Test case">
+      <button data-case="default" aria-pressed="false">Default row</button>
+      <button data-case="selected" aria-pressed="true">Selected row</button>
+      <button data-case="edge" aria-pressed="false">Rounding</button>
+    </nav>
+    <div class="grid">
+      <section class="adjust" aria-label="Departure display">
+        <div class="spread"><span class="stamp muted">Station display</span><span class="state" id="mode"></span></div>
+        <div class="board">
+          <div class="rail spread">
+            <span class="stamp">Departures</span>
+            <svg width="102" height="14" viewBox="0 0 102 14" fill="#1c3340" stroke="#ffd08b" stroke-width="2" aria-hidden="true">
+              <path d="M5 7H97"/><circle cx="5" cy="7" r="4" fill="#ffd08b"/><circle cx="36" cy="7" r="4"/>
+              <circle cx="66" cy="7" r="4"/><circle cx="97" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="ticket" id="tile">
+            <div class="badge">R2</div><span id="sample" aria-hidden="true"></span><span aria-hidden="true">→</span>
+          </div>
+        </div>
+        <div class="tokens">
+          <div><span class="token-label">Source</span><span id="source"></span></div>
+          <div><span class="token-label">Backdrop</span><span id="background"></span></div>
+          <div><span class="token-label">Effective ink</span><span id="effective"></span></div>
+        </div>
+        <div class="spread"><label for="alpha">Ink opacity</label><output id="opacity" for="alpha"></output></div>
+        <input id="alpha" type="range" min="0" max="255" step="1" value="170">
+        <div class="input-row">
+          <button id="first">First pass</button>
+          <button id="opaque">Opaque</button>
+          <button id="reset">Reset</button>
+        </div>
+      </section>
+      <section class="result" aria-label="Contrast result" aria-live="polite" aria-atomic="true">
+        <div class="spread"><span class="stamp muted">Contrast ratio</span><span class="decision" id="decision"></span></div>
+        <div class="big"><b id="ratio"></b><span> : 1</span></div>
+        <div class="number" id="exact"></div>
+        <p id="reason"></p>
+        <p class="muted" id="smallprint"></p>
+      </section>
+    </div>
+    <details>
+      <summary id="evidence"></summary>
+      <p class="note">Follow each query to its portable receipt. These links work beside the pack in the checkout.</p>
+      <div class="proof" id="links"></div>
+      <div class="hash" id="digest"></div>
+      <div class="hash" id="root"></div>
+      <p class="note">Run <code>npm run check</code> in the example folder to replay the receipts. This page displays a saved snapshot. A receipt checks retrieval integrity. The color calculation and the choice of evidence are separate checks.</p>
+    </details>
+    <footer class="muted">16px regular text · Flat sRGB surfaces · Nearest 8-bit channels · <a href="reports/verification.json">Verification output</a> · <a href="notes/rule.md">Rule and references</a></footer>
+  </main>
+  <!-- DATA -->
+  <!-- JS -->
+</body>
+</html>
